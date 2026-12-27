@@ -1,0 +1,8 @@
+# Authenticated ADB for personal ROM bring-up.
+on property:ro.persistent_properties.ready=true
+    setprop persist.sys.usb.config adb
+# A boot loop must not push a test system into recovery.
+on early-init
+    setprop persist.sys.disable_rescue true
+on property:ro.persistent_properties.ready=true
+    setprop persist.sys.disable_rescue true
