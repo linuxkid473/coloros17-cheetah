@@ -12,6 +12,8 @@ ROM: see [Releases](../../releases). The zip is split because of GitHub's size l
     cat coloros17-cheetah-dsu.zip.part* > coloros17-cheetah-dsu.zip
     shasum -a 256 coloros17-cheetah-dsu.zip   # compare with SHA256SUMS
 
+The newest release (v2) uses the file name `coloros17-cheetah-dsu-v2.zip`; use that name in the commands here.
+
 ## Install (DSU)
 Tested on a Pixel 7 Pro with bootloader `cloudripper-17.0-17119369`, baseband `g5300q-261030-261119-B-16974952`.
 
@@ -35,8 +37,11 @@ To go back, restart the phone normally. If it hangs, hold Power. Never choose "f
 | Default live wallpaper, animations | Camera, speaker crackle, boot animation |
 | Square screen corners (no OnePlus corner mask) | `com.google.euiccpixel` crashes (no SIM slot mapping for this device name) |
 
+**v2 update.** Camera (rear and front photo, switching, 1080p video), fingerprint and speaker work on the live-patched test phone, so those entries in the right-hand column are out of date. Calls and 5G still do not work. The v2 zip itself has not been boot-tested.
+
 ## Read next
 - [docs/PORTING.md](docs/PORTING.md): how to build this, and how to port a newer ColorOS
+- [docs/CAMERA-AND-FINGERPRINT.md](docs/CAMERA-AND-FINGERPRINT.md): the v2 camera and fingerprint fixes
 - [docs/HURDLES.md](docs/HURDLES.md): every problem, its cause, the fix and how it was found
 - `src/`: patches and stubs. `scripts/build/`: the build pipeline. `scripts/history/`: one-off fix scripts in the order applied (a record, not a tool; paths are the author's container mounts)
 

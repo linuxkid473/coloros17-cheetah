@@ -1,0 +1,916 @@
+diff -ruN -x build -x *.dex sdkorig/smali/com/coloros/ocs/camera/callback/CameraPictureCallbackAdapter$PictureResult.smali sdksmali/smali/com/coloros/ocs/camera/callback/CameraPictureCallbackAdapter$PictureResult.smali
+--- sdkorig/smali/com/coloros/ocs/camera/callback/CameraPictureCallbackAdapter$PictureResult.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/coloros/ocs/camera/callback/CameraPictureCallbackAdapter$PictureResult.smali	2026-12-27 17:35:24
+@@ -56,7 +56,7 @@
+     if-eqz p0, :cond_0
+ 
+     .line 72
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/coloros/ocs/camera/callback/CameraPreviewCallbackAdapter$PreviewResult.smali sdksmali/smali/com/coloros/ocs/camera/callback/CameraPreviewCallbackAdapter$PreviewResult.smali
+--- sdkorig/smali/com/coloros/ocs/camera/callback/CameraPreviewCallbackAdapter$PreviewResult.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/coloros/ocs/camera/callback/CameraPreviewCallbackAdapter$PreviewResult.smali	2026-12-27 17:35:24
+@@ -121,7 +121,7 @@
+     .line 82
+     iget-object p0, p0, Lcom/coloros/ocs/camera/callback/CameraPreviewCallbackAdapter$PreviewResult;->mCaptureResult:Landroid/hardware/camera2/CaptureResult;
+ 
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/appinterface/adapter/CameraBaseResultHelper.smali sdksmali/smali/com/oplus/ocs/camera/appinterface/adapter/CameraBaseResultHelper.smali
+--- sdkorig/smali/com/oplus/ocs/camera/appinterface/adapter/CameraBaseResultHelper.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/appinterface/adapter/CameraBaseResultHelper.smali	2026-12-27 17:35:24
+@@ -111,7 +111,7 @@
+     if-eqz p0, :cond_1
+ 
+     .line 109
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/common/util/SafeMeta.smali sdksmali/smali/com/oplus/ocs/camera/common/util/SafeMeta.smali
+--- sdkorig/smali/com/oplus/ocs/camera/common/util/SafeMeta.smali	1970-01-01 10:00:00
++++ sdksmali/smali/com/oplus/ocs/camera/common/util/SafeMeta.smali	2026-12-27 17:33:52
+@@ -0,0 +1,61 @@
++.class public Lcom/oplus/ocs/camera/common/util/SafeMeta;
++.super Ljava/lang/Object;
++
++.method public static get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    .registers 4
++    :try_start
++    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    move-result-object v0
++    :try_end
++    .catch Ljava/lang/IllegalArgumentException; {:try_start .. :try_end} :fail
++    return-object v0
++    :fail
++    const/4 v0, 0x0
++    return-object v0
++.end method
++.method public static get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    .registers 4
++    :try_start
++    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    move-result-object v0
++    :try_end
++    .catch Ljava/lang/IllegalArgumentException; {:try_start .. :try_end} :fail
++    return-object v0
++    :fail
++    const/4 v0, 0x0
++    return-object v0
++.end method
++.method public static get(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    .registers 4
++    :try_start
++    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v0
++    :try_end
++    .catch Ljava/lang/IllegalArgumentException; {:try_start .. :try_end} :fail
++    return-object v0
++    :fail
++    const/4 v0, 0x0
++    return-object v0
++.end method
++.method public static get(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    .registers 4
++    :try_start
++    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v0
++    :try_end
++    .catch Ljava/lang/IllegalArgumentException; {:try_start .. :try_end} :fail
++    return-object v0
++    :fail
++    const/4 v0, 0x0
++    return-object v0
++.end method
++.method public static set(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    .registers 4
++    :try_start
++    invoke-virtual {p0, p1, p2}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    :try_end
++    .catch Ljava/lang/IllegalArgumentException; {:try_start .. :try_end} :fail
++    return-void
++    :fail
++    return-void
++.end method
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/common/util/Util.smali sdksmali/smali/com/oplus/ocs/camera/common/util/Util.smali
+--- sdkorig/smali/com/oplus/ocs/camera/common/util/Util.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/common/util/Util.smali	2026-12-27 17:37:27
+@@ -1081,7 +1081,7 @@
+     move-result-object v11
+ 
+     .line 2123
+-    invoke-virtual {v2, v8, v11}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-static {v2, v8, v11}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->set(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+     goto :goto_0
+ 
+@@ -1095,7 +1095,7 @@
+     move-result-object v11
+ 
+     .line 2127
+-    invoke-virtual {v2, v8, v11}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-static {v2, v8, v11}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->set(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+     .line 2131
+     :goto_0
+@@ -1146,7 +1146,7 @@
+     move-result-object v0
+ 
+     .line 2148
+-    invoke-virtual {v6, p0, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-static {v6, p0, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->set(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+     .line 2150
+     invoke-virtual {v6, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
+@@ -1678,7 +1678,7 @@
+     check-cast v2, Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+     .line 1595
+-    invoke-virtual {p0, v2}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    invoke-static {p0, v2}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+ 
+     move-result-object v3
+ 
+@@ -8000,26 +8000,9 @@
+ .end method
+ 
+ .method public static isSupportCaptureSurfaceDecision()Z
+-    .locals 2
++    .registers 1
+ 
+-    .line 1925
+-    sget-object v0, Lcom/oplus/ocs/camera/common/util/CameraConfigBase;->KEY_CAPTURE_SURFACE_DECISION_SUPPORT:Lcom/oplus/ocs/camera/common/util/CameraConfigBase$Key;
+-
+-    const/4 v1, 0x0
+-
+-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Lcom/oplus/ocs/camera/producer/info/CameraConfigHelper;->getConfigValue(Lcom/oplus/ocs/camera/common/util/CameraConfigBase$Key;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/lang/Boolean;
+-
+-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/ApsProcessor$ApsServiceListener.smali sdksmali/smali/com/oplus/ocs/camera/consumer/ApsProcessor$ApsServiceListener.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/ApsProcessor$ApsServiceListener.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/ApsProcessor$ApsServiceListener.smali	2026-12-27 17:35:24
+@@ -708,7 +708,7 @@
+ 
+     sget-object v4, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v0, v4}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, v4}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -807,7 +807,7 @@
+ 
+     sget-object v4, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v0, v4}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, v4}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -1392,7 +1392,7 @@
+ 
+     sget-object v5, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v4, v5}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v4, v5}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v4
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/ApsProcessor.smali sdksmali/smali/com/oplus/ocs/camera/consumer/ApsProcessor.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/ApsProcessor.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/ApsProcessor.smali	2026-12-27 17:35:24
+@@ -16961,7 +16961,7 @@
+     .line 2120
+     sget-object p1, Landroid/hardware/camera2/CaptureResult;->SENSOR_EXPOSURE_TIME:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+@@ -17489,7 +17489,7 @@
+ 
+     sget-object v13, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v11, v13}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v11, v13}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v11
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/ConsumerImpl$ConsumerCameraPreviewCallback.smali sdksmali/smali/com/oplus/ocs/camera/consumer/ConsumerImpl$ConsumerCameraPreviewCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/ConsumerImpl$ConsumerCameraPreviewCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/ConsumerImpl$ConsumerCameraPreviewCallback.smali	2026-12-27 17:35:24
+@@ -528,7 +528,7 @@
+     .line 686
+     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_PRECAPTURE_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/ConsumerImpl.smali sdksmali/smali/com/oplus/ocs/camera/consumer/ConsumerImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/ConsumerImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/ConsumerImpl.smali	2026-12-27 17:35:24
+@@ -3502,7 +3502,7 @@
+     .line 1199
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, v0}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterImpl$ImageProcessHandler.smali sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterImpl$ImageProcessHandler.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterImpl$ImageProcessHandler.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterImpl$ImageProcessHandler.smali	2026-12-27 17:32:59
+@@ -738,6 +738,8 @@
+ 
+     move-result v3
+ 
++    const/4 v3, 0x0
++
+     const/4 v4, 0x0
+ 
+     .line 711
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsPreviewAdapterImpl.smali sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsPreviewAdapterImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsPreviewAdapterImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsPreviewAdapterImpl.smali	2026-12-27 17:35:25
+@@ -2163,7 +2163,7 @@
+ 
+     sget-object v2, Landroid/hardware/camera2/CaptureResult;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v1, v2}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v1, v2}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsTotalResult$CaptureResultWrapper.smali sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsTotalResult$CaptureResultWrapper.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsTotalResult$CaptureResultWrapper.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsTotalResult$CaptureResultWrapper.smali	2026-12-27 17:35:24
+@@ -186,7 +186,7 @@
+     if-eqz v0, :cond_0
+ 
+     .line 442
+-    invoke-virtual {v0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$ProcessHandler.smali sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$ProcessHandler.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$ProcessHandler.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$ProcessHandler.smali	2026-12-27 17:38:45
+@@ -91,6 +91,10 @@
+ 
+     iput-object v1, v0, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterDecision$DecisionResult;->mCaptureMode:Ljava/lang/String;
+ 
++    const/16 v1, 0x100
++
++    iput v1, v0, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsAdapterDecision$DecisionResult;->mRequestFormat:I
++
+     .line 295
+     iget-object v0, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$PreviewFrame;->mImage:Landroid/media/Image;
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl.smali sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl.smali	2026-12-27 17:43:13
+@@ -129,111 +129,39 @@
+ .end method
+ 
+ .method public addFrameBuff(Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsCaptureParam;[Ljava/lang/String;[Ljava/lang/String;Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsWatermarkParam;)I
+-    .locals 1
++    .locals 5
+ 
+-    const-string p2, "NoneApsImpl"
+-
+-    .line 119
+-    new-instance p3, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$$ExternalSyntheticLambda1;
+-
+-    invoke-direct {p3, p1}, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$$ExternalSyntheticLambda1;-><init>(Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsCaptureParam;)V
+-
+-    invoke-static {p2, p3}, Lcom/oplus/ocs/camera/consumer/apsAdapter/ApsAdapterLog;->d(Ljava/lang/String;Ljava/util/function/Supplier;)V
+-
+-    .line 121
+     invoke-virtual {p1}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsCaptureParam;->getImageBuffer()Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsResult$ImageBuffer;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p2}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsResult$ImageBuffer;->getImage()Landroid/media/Image;
+-
+-    move-result-object p2
+-
+-    .line 123
+-    invoke-virtual {p1}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsCaptureParam;->getPhysicMeta()Landroid/hardware/camera2/CameraMetadata;
+-
+-    move-result-object p1
+-
+-    const/4 p3, 0x0
+-
+-    if-nez p1, :cond_0
+-
+-    return p3
+-
+-    .line 127
+-    :cond_0
+-    new-instance p1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;
+-
+-    invoke-direct {p1}, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;-><init>()V
+-
+-    .line 128
+-    iget-object p4, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl;->mApsListener:Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/ApsInterface$ApsListener;
+-
+-    iput-object p4, p1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mApsListener:Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/ApsInterface$ApsListener;
+-
+-    .line 129
+-    invoke-virtual {p2}, Landroid/media/Image;->getWidth()I
+-
+-    move-result p4
+-
+-    iput p4, p1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mWidth:I
+-
+-    .line 130
+-    invoke-virtual {p2}, Landroid/media/Image;->getHeight()I
+-
+-    move-result p4
+-
+-    iput p4, p1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mHeight:I
+-
+-    const/16 p4, 0x11
+-
++    move-result-object v0
++    invoke-virtual {v0}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsResult$ImageBuffer;->getImage()Landroid/media/Image;
++    move-result-object v0
++    new-instance v1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;
++    invoke-direct {v1}, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;-><init>()V
++    iget-object v2, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl;->mApsListener:Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/ApsInterface$ApsListener;
++    iput-object v2, v1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mApsListener:Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/ApsInterface$ApsListener;
++    invoke-virtual {v0}, Landroid/media/Image;->getWidth()I
++    move-result v2
++    iput v2, v1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mWidth:I
++    invoke-virtual {v0}, Landroid/media/Image;->getHeight()I
++    move-result v2
++    iput v2, v1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mHeight:I
++    invoke-virtual {v0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
++    move-result-object v2
++    const/4 v3, 0x0
++    aget-object v2, v2, v3
++    invoke-virtual {v2}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
++    move-result-object v2
++    invoke-virtual {v2}, Ljava/nio/ByteBuffer;->duplicate()Ljava/nio/ByteBuffer;
++    move-result-object v2
++    invoke-virtual {v2}, Ljava/nio/ByteBuffer;->remaining()I
++    move-result v3
++    new-array v3, v3, [B
++    invoke-virtual {v2, v3}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
++    iput-object v3, v1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mData:[B
++    iget-object v4, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl;->mCaptureFrameQueue:Ljava/util/Queue;
++    invoke-interface {v4, v1}, Ljava/util/Queue;->add(Ljava/lang/Object;)Z
+     const/4 v0, 0x0
+-
+-    .line 131
+-    invoke-static {p2, p4, v0}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsUtils;->getYuvDataWithoutPadding(Landroid/media/Image;I[B)[B
+-
+-    move-result-object p4
+-
+-    .line 132
+-    invoke-virtual {p2}, Landroid/media/Image;->getWidth()I
+-
+-    move-result v0
+-
+-    invoke-virtual {p2}, Landroid/media/Image;->getHeight()I
+-
+-    move-result p2
+-
+-    .line 131
+-    invoke-static {p4, v0, p2}, Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsUtils;->convertNV21DataToJpeg([BII)[B
+-
+-    move-result-object p2
+-
+-    iput-object p2, p1, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl$CaptureFrame;->mData:[B
+-
+-    .line 134
+-    iget-object p2, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl;->mCaptureQueueLock:Ljava/lang/Object;
+-
+-    monitor-enter p2
+-
+-    .line 135
+-    :try_start_0
+-    iget-object p0, p0, Lcom/oplus/ocs/camera/consumer/apsAdapter/algorithm/NoneApsImpl;->mCaptureFrameQueue:Ljava/util/Queue;
+-
+-    invoke-interface {p0, p1}, Ljava/util/Queue;->add(Ljava/lang/Object;)Z
+-
+-    .line 136
+-    monitor-exit p2
+-
+-    return p3
+-
+-    :catchall_0
+-    move-exception p0
+-
+-    monitor-exit p2
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    throw p0
++    return v0
+ .end method
+ 
+ .method public addPreviewFrameBuff(Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsPreviewParam;Lcom/oplus/ocs/camera/consumer/apsAdapter/adapter/ApsWatermarkParam;)I
+@@ -287,7 +215,7 @@
+ 
+     sget-object v3, Landroid/hardware/camera2/CaptureResult;->LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v2, v3}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v2, v3}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+@@ -309,8 +237,13 @@
+ 
+     move-result v2
+ 
+-    if-ne v2, v5, :cond_0
++    if-eq v2, v5, :jp_front
+ 
++    add-int/lit8 v2, v2, -0x7
++
++    if-ltz v2, :cond_0
++
++    :jp_front
+     move v2, v5
+ 
+     goto :goto_0
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/callback/ExtensionCaptureCallback.smali sdksmali/smali/com/oplus/ocs/camera/extensions/callback/ExtensionCaptureCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/callback/ExtensionCaptureCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/callback/ExtensionCaptureCallback.smali	2026-12-27 17:35:24
+@@ -385,7 +385,7 @@
+     .line 140
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -753,7 +753,7 @@
+     :goto_1
+     sget-object v3, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, v3}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, v3}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v3
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/callback/ExtensionPreviewCallback.smali sdksmali/smali/com/oplus/ocs/camera/extensions/callback/ExtensionPreviewCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/callback/ExtensionPreviewCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/callback/ExtensionPreviewCallback.smali	2026-12-27 17:35:24
+@@ -385,7 +385,7 @@
+     :cond_0
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/camera2/ExtensionSessionProcessorImpl.smali sdksmali/smali/com/oplus/ocs/camera/extensions/camera2/ExtensionSessionProcessorImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/camera2/ExtensionSessionProcessorImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/camera2/ExtensionSessionProcessorImpl.smali	2026-12-27 17:35:24
+@@ -4439,7 +4439,7 @@
+     sget-object v1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+     .line 923
+-    invoke-virtual {p1, v1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/camera2/TakePictureController.smali sdksmali/smali/com/oplus/ocs/camera/extensions/camera2/TakePictureController.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/camera2/TakePictureController.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/camera2/TakePictureController.smali	2026-12-27 17:35:24
+@@ -1189,7 +1189,7 @@
+     .line 168
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->CONTROL_AE_STATE:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -1198,7 +1198,7 @@
+     .line 169
+     sget-object v1, Landroid/hardware/camera2/CaptureResult;->CONTROL_AE_MODE:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p1, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/extender/AdvancedExtenderDelegate.smali sdksmali/smali/com/oplus/ocs/camera/extensions/extender/AdvancedExtenderDelegate.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/extender/AdvancedExtenderDelegate.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/extender/AdvancedExtenderDelegate.smali	2026-12-27 17:35:24
+@@ -383,7 +383,7 @@
+     .line 213
+     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_ZOOM_RATIO_RANGE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p0, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/nonAlgo/NonAlgoCallback.smali sdksmali/smali/com/oplus/ocs/camera/extensions/nonAlgo/NonAlgoCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/nonAlgo/NonAlgoCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/nonAlgo/NonAlgoCallback.smali	2026-12-27 17:35:24
+@@ -106,7 +106,7 @@
+     .line 47
+     sget-object p1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, p1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/BokehRequestTask.smali sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/BokehRequestTask.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/BokehRequestTask.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/BokehRequestTask.smali	2026-12-27 17:35:24
+@@ -566,7 +566,7 @@
+     .line 194
+     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AF_AVAILABLE_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/HDRRequestTask.smali sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/HDRRequestTask.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/HDRRequestTask.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/HDRRequestTask.smali	2026-12-27 17:35:24
+@@ -170,7 +170,7 @@
+     .line 95
+     sget-object p1, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_ZOOM_RATIO_RANGE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/NightRequestTask.smali sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/NightRequestTask.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/task/extender/NightRequestTask.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/task/extender/NightRequestTask.smali	2026-12-27 17:35:24
+@@ -69,7 +69,7 @@
+     .line 120
+     sget-object p1, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_MINIMUM_FOCUS_DISTANCE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+@@ -219,7 +219,7 @@
+     .line 105
+     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_ZOOM_RATIO_RANGE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -237,7 +237,7 @@
+     .line 108
+     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AF_AVAILABLE_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/extensions/utils/MetadataUtil.smali sdksmali/smali/com/oplus/ocs/camera/extensions/utils/MetadataUtil.smali
+--- sdkorig/smali/com/oplus/ocs/camera/extensions/utils/MetadataUtil.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/extensions/utils/MetadataUtil.smali	2026-12-27 17:35:24
+@@ -107,7 +107,7 @@
+     check-cast v1, Landroid/hardware/camera2/CaptureResult$Key;
+ 
+     .line 45
+-    invoke-virtual {p0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+@@ -142,7 +142,7 @@
+     check-cast v1, Landroid/hardware/camera2/CaptureResult$Key;
+ 
+     .line 53
+-    invoke-virtual {p0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/metadata/captureresult/CloseableCaptureResultManager.smali sdksmali/smali/com/oplus/ocs/camera/metadata/captureresult/CloseableCaptureResultManager.smali
+--- sdkorig/smali/com/oplus/ocs/camera/metadata/captureresult/CloseableCaptureResultManager.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/metadata/captureresult/CloseableCaptureResultManager.smali	2026-12-27 17:35:25
+@@ -1709,7 +1709,7 @@
+ 
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v1, v0}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -1726,7 +1726,7 @@
+     .line 72
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v1, v0}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/metadata/captureresult/OplusCaptureResultImpl.smali sdksmali/smali/com/oplus/ocs/camera/metadata/captureresult/OplusCaptureResultImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/metadata/captureresult/OplusCaptureResultImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/metadata/captureresult/OplusCaptureResultImpl.smali	2026-12-27 17:35:25
+@@ -130,7 +130,7 @@
+ 
+     sget-object p6, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p5, p6}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p5, p6}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p5
+ 
+@@ -140,7 +140,7 @@
+ 
+     sget-object p6, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p5, p6}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p5, p6}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p5
+ 
+@@ -737,7 +737,7 @@
+     .line 235
+     iget-object p0, p0, Lcom/oplus/ocs/camera/metadata/captureresult/OplusCaptureResultImpl;->mCaptureResult:Landroid/hardware/camera2/CaptureResult;
+ 
+-    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+@@ -912,7 +912,7 @@
+ 
+     sget-object v1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -922,7 +922,7 @@
+ 
+     sget-object v1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, v1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/metadata/parameter/CaptureRequestBuilderProxy.smali sdksmali/smali/com/oplus/ocs/camera/metadata/parameter/CaptureRequestBuilderProxy.smali
+--- sdkorig/smali/com/oplus/ocs/camera/metadata/parameter/CaptureRequestBuilderProxy.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/metadata/parameter/CaptureRequestBuilderProxy.smali	2026-12-27 17:35:25
+@@ -53,7 +53,7 @@
+     .locals 0
+ 
+     .line 43
+-    invoke-virtual {p1, p0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    invoke-static {p1, p0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+@@ -73,7 +73,7 @@
+     .locals 0
+ 
+     .line 30
+-    invoke-virtual {p2, p0, p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-static {p2, p0, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->set(Landroid/hardware/camera2/CaptureRequest$Builder;Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+     return-void
+ .end method
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/ProducerImpl.smali sdksmali/smali/com/oplus/ocs/camera/producer/ProducerImpl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/ProducerImpl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/ProducerImpl.smali	2026-12-27 17:35:24
+@@ -4865,7 +4865,7 @@
+ 
+     sget-object v2, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p2, v2}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p2, v2}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$5.smali sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$5.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$5.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$5.smali	2026-12-27 17:35:24
+@@ -45,7 +45,7 @@
+ 
+     sget-object v0, Landroid/hardware/camera2/CaptureResult;->CONTROL_AF_MODE:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p1, v0}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$6.smali sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$6.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$6.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$6.smali	2026-12-27 17:35:24
+@@ -479,7 +479,7 @@
+     .line 655
+     sget-object p1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p3, p1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p3, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$CaptureCallback.smali sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$CaptureCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$CaptureCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl$CaptureCallback.smali	2026-12-27 17:35:24
+@@ -110,7 +110,7 @@
+     .line 501
+     sget-object p1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p3, p1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p3, p1}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl.smali sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/device/Camera2Impl.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/device/Camera2Impl.smali	2026-12-27 17:35:24
+@@ -8185,7 +8185,7 @@
+     .line 451
+     sget-object v4, Lcom/oplus/ocs/camera/producer/device/CameraMetadataKey;->KEY_RESULT_CSHOT_EARLY_NOTIFY:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {p1, v4}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, v4}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v4
+ 
+@@ -8283,7 +8283,7 @@
+     sget-object p2, Lcom/oplus/ocs/camera/producer/device/CameraMetadataKey;->KEY_RESULT_CSHOT_EARLY_NOTIFY:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+     .line 473
+-    invoke-virtual {p1, p2}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {p1, p2}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object p1
+ 
+@@ -10310,7 +10310,7 @@
+     if-eqz v2, :cond_0
+ 
+     .line 3418
+-    invoke-virtual {v2}, Landroid/hardware/camera2/CameraCaptureSession;->close()V
++    nop
+ 
+     .line 3419
+     iput-object v1, p0, Lcom/oplus/ocs/camera/producer/device/Camera2Impl;->mCaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/device/FlashController$FlashControllerCallback.smali sdksmali/smali/com/oplus/ocs/camera/producer/device/FlashController$FlashControllerCallback.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/device/FlashController$FlashControllerCallback.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/device/FlashController$FlashControllerCallback.smali	2026-12-27 17:35:24
+@@ -241,7 +241,7 @@
+     :cond_0
+     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_PRECAPTURE_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+-    invoke-virtual {p2, v0}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    invoke-static {p2, v0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+ 
+     move-result-object p2
+ 
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsHelper.smali sdksmali/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsHelper.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsHelper.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsHelper.smali	2026-12-27 17:08:50
+@@ -3750,7 +3750,9 @@
+     goto :goto_3
+ 
+     :cond_2
+-    move v10, v11
++    invoke-static {v7}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++
++    move-result v10
+ 
+     .line 122
+     :goto_3
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper.smali sdksmali/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper.smali	2026-12-27 17:35:24
+@@ -2722,7 +2722,7 @@
+     .line 688
+     sget-object p0, Lcom/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper;->KEY_CUSTOM_CAMERA_TYPE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-virtual {p1, p0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {p1, p0}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+@@ -4471,7 +4471,7 @@
+     :try_start_3
+     iget-object v9, p0, Lcom/oplus/ocs/camera/producer/info/CameraCharacteristicsWrapper;->mCameraCharacteristics:Landroid/hardware/camera2/CameraCharacteristics;
+ 
+-    invoke-virtual {v9, v8}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++    invoke-static {v9, v8}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+ 
+     move-result-object v8
+     :try_end_3
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/mode/BaseMode.smali sdksmali/smali/com/oplus/ocs/camera/producer/mode/BaseMode.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/mode/BaseMode.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/mode/BaseMode.smali	2026-12-27 17:39:41
+@@ -13981,6 +13981,20 @@
+ .method public getSurfaceFormatBySurfaceType(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+     .locals 2
+ 
++    const-string v0, "capture"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :jp_no
++
++    const/16 v0, 0x100
++
++    return v0
++
++    :jp_no
++
+     const-string p2, "preview"
+ 
+     .line 3347
+@@ -16992,6 +17006,36 @@
+ 
+ .method protected needAddToTarget(Ljava/lang/String;Ljava/lang/String;Lcom/oplus/ocs/camera/common/surface/SurfaceKey;Lcom/oplus/ocs/camera/metadata/parameter/PreviewParameter$Builder;Lcom/oplus/ocs/camera/common/util/CameraRequestTag;)Z
+     .locals 24
++
++    move-object/from16 v0, p2
++
++    const-string v1, "before_take_picture"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :jp_target
++
++    move-object/from16 v0, p3
++
++    invoke-virtual {v0}, Lcom/oplus/ocs/camera/common/surface/SurfaceKey;->getUsage()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "surface_key_picture"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :jp_target
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :jp_target
+     .param p3    # Lcom/oplus/ocs/camera/common/surface/SurfaceKey;
+         .annotation build Landroidx/annotation/NonNull;
+         .end annotation
+diff -ruN -x build -x *.dex sdkorig/smali/com/oplus/ocs/camera/producer/mode/NightMode.smali sdksmali/smali/com/oplus/ocs/camera/producer/mode/NightMode.smali
+--- sdkorig/smali/com/oplus/ocs/camera/producer/mode/NightMode.smali	2026-12-27 17:32:58
++++ sdksmali/smali/com/oplus/ocs/camera/producer/mode/NightMode.smali	2026-12-27 17:35:24
+@@ -3229,7 +3229,7 @@
+ 
+     sget-object v4, Lcom/oplus/ocs/camera/consumer/apsAdapter/ApsCameraMetadataKey;->KEY_STARBURST_INFO:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-virtual {v0, v4}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++    invoke-static {v0, v4}, Lcom/oplus/ocs/camera/common/util/SafeMeta;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
